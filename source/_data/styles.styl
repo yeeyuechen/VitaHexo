@@ -1,0 +1,100 @@
+:root {
+  --vita-accent: $vita-blue;
+  --vita-heading: #075977;
+  --vita-line: #b5dce8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vita-accent: $vita-cyan;
+    --vita-heading: #a5eeff;
+    --vita-line: #295467;
+  }
+}
+
+// Echo the split blue and cyan band under the wordmark.
+.column {
+  background: linear-gradient(to right, $vita-cyan 50%, $vita-blue 50%) bottom / 100% 3px no-repeat,
+              linear-gradient(110deg, var(--body-bg-color), var(--content-bg-color));
+}
+
+.site-title img {
+  opacity: 1;
+}
+
+.menu .menu-item a.menu-item-active {
+  background: var(--vita-accent);
+  color: var(--body-bg-color);
+  transition: none;
+}
+
+.site-nav-toggle, .site-nav-search, .post-meta-item-icon, .with-love {
+  color: var(--vita-accent);
+}
+
+h1, h2, h3, h4, h5, h6, .posts-expand .post-title-link {
+  color: var(--vita-heading);
+}
+
+.posts-expand .post-title-link:hover, .posts-collapse .post-title a:hover {
+  color: var(--vita-accent);
+}
+
+.posts-expand .post-title-link::before {
+  background: $vita-cyan;
+}
+
+.posts-expand .post-meta-container, .posts-collapse .post-meta-container,
+.posts-collapse .post-content .collection-header small {
+  color: var(--blockquote-color);
+}
+
+.posts-expand .post-meta-container time, .post-nav {
+  border-color: var(--vita-line);
+}
+
+blockquote {
+  border-color: var(--vita-accent);
+  background: var(--card-bg-color);
+}
+
+.posts-collapse .post-content {
+  &::before {
+    background: var(--vita-line);
+  }
+
+  .collection-title::before, .collection-year::before, .post-header::before {
+    background: var(--vita-accent);
+    border-color: var(--body-bg-color);
+  }
+
+  .post-header {
+    border-color: var(--vita-line);
+
+    &:hover {
+      border-color: var(--vita-accent);
+
+      &::before {
+        background: $vita-cyan;
+      }
+    }
+  }
+}
+
+.sidebar {
+  --vita-accent: $vita-cyan;
+  background: $theme-color-dark;
+
+  .sidebar-inner, a {
+    color: $blockquote-color-dark;
+  }
+
+  a:hover {
+    color: $vita-cyan;
+  }
+}
+
+a:focus-visible {
+  outline: 2px solid var(--vita-accent);
+  outline-offset: 3px;
+}

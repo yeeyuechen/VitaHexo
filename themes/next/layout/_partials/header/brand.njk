@@ -11,9 +11,16 @@
     {%- endif %}
 
     <a href="{{ config.root }}" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <{% if is_home() or is_archive() %}h1{% else %}p{% endif %} class="site-title">{{ title }}</{% if is_home() or is_archive() %}h1{% else %}p{% endif %}>
-      <i class="logo-line"></i>
+      {%- set titleTag = 'h1' if is_home() or is_archive() else 'p' %}
+      {%- if theme.custom_logo and theme.scheme === 'Mist' %}
+        <{{ titleTag }} class="site-title">
+          <img src="{{ url_for(theme.custom_logo) }}" alt="{{ title }}">
+        </{{ titleTag }}>
+      {%- else %}
+        <i class="logo-line"></i>
+        <{{ titleTag }} class="site-title">{{ title }}</{{ titleTag }}>
+        <i class="logo-line"></i>
+      {%- endif %}
     </a>
     {%- if subtitle %}
       <p class="site-subtitle" itemprop="description">{{ subtitle }}</p>

@@ -26,6 +26,18 @@ header.header {
 
   .site-title {
     font-weight: bolder;
+
+    img {
+      display: block;
+      height: auto;
+      margin: 0 auto;
+      max-width: 60vw;
+      width: 150px;
+
+      +mobile() {
+        width: 125px;
+      }
+    }
   }
 }
 

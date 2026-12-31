@@ -1,0 +1,15 @@
+custom_logo: /images/vita-bicolored.png
+
+custom_file_path:
+  variable: source/_data/variables.styl
+  style: source/_data/styles.styl
+
+theme_color:
+  light: "#087EA4"
+  dark: "#0D2C3B"
+
+favicon:
+  small: /images/mouse-16x16.png
+  medium: /images/mouse-32x32.png
+  apple_touch_icon: /images/mouse-180x180.png
+  safari_pinned_tab: false
